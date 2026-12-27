@@ -23,19 +23,4 @@ box.append(({paid:'Ödeme doğrulandı',test:'Test ödemesi tamamlandı',failed:
 catch{credential='';box.textContent='Giriş doğrulanamadı. Sayfayı yenileyip tekrar dene.'}}})
 google.accounts.id.renderButton(box,{theme:'outline',locale:'tr'})}
 document.head.append(s)
-const preview=checkout,oldDetail=detail
-detail=i=>{oldDetail(i);if(items[i]?.stockConfirmed)bodyText.querySelector('button.cta').textContent='Satın al'}
-checkout=i=>{
-const item=items[i]
-if(!item?.stockConfirmed)return preview(i)
-if(!credential){modal.close();box.scrollIntoView();return}
-bodyText.innerHTML='<form class="inside"><h2></h2><p>1 adet · Teslimat dahil</p><label>Ad soyad<input name="buyer" required maxlength="60" minlength="3"></label><label>Telefon<input name="phone" type="tel" placeholder="05XXXXXXXXX" pattern="05[0-9]{9}" required></label><label>Adres<textarea name="address" required minlength="12" maxlength="200"></textarea></label><button class="cta">PayTR ile devam et</button><small role="status"></small></form>'
-const f=bodyText.querySelector('form')
-f.querySelector('h2').textContent=item.name+' · '+(item.price/100).toFixed(2)+' TL'
-f.onsubmit=async e=>{e.preventDefault()
-const b=f.querySelector('button');b.disabled=true
-try{const {token}=await post('order',{sku:i,name:f.elements.buyer.value,address:f.elements.address.value,phone:f.elements.phone.value})
-const frame=document.createElement('iframe');frame.title='PayTR';frame.src='https://www.paytr.com/odeme/guvenli/'+encodeURIComponent(token);frame.style='margin-top:50px;width:100%;height:75vh;border:none';bodyText.replaceChildren(frame)}
-catch{b.disabled=false;f.querySelector('small').textContent='Ödeme ekranı açılamadı. Girişini ve bilgilerini kontrol et.'}}
-}
 })()
