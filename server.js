@@ -20,4 +20,6 @@ try{const t=await google.verifyIdToken({idToken:req.body.credential,audience:gid
 if(!req.user.email_verified)throw Error()}catch{return res.sendStatus(401)}
 next()})
 app.post('/api/login',(req,res)=>res.json({email:req.user.email}))
+require('./payment').mount(app,env,origin)
+app.use((err,req,res,next)=>res.status(400).json({error:'İşlem tamamlanamadı'}))
 app.listen(env.PORT||3000,'0.0.0.0')
